@@ -1,0 +1,9 @@
+[submodule "SoarOS"]
+	path = SoarOS
+	url = https://github.com/UCSOAR/SoarOperatingSystem.git
+[submodule "SoarDrivers"]
+	path = SoarDrivers
+	url = https://github.com/UCSOAR/PeripheralDriversSubmodule.git
+[submodule "CommunicationSystemsSubmodule"]
+	path = CommunicationSystemsSubmodule
+	url = https://github.com/UCSOAR/CommunicationSystemsSubmodule.git
