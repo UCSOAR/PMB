@@ -83,7 +83,7 @@ void CANTask::Run(void *pvParams)
 
 		if(dau.GetCurrentState() == CanAutoNodeDaughter::ERROR) {
 			while(1) {
-				SOAR_PRINT("canautonode errored out!\n");
+				// SOAR_PRINT("canautonode errored out!\n");
 				osDelay(500);
 			}
 

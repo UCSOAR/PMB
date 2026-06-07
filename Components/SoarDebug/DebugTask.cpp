@@ -12,6 +12,7 @@
 #include <cstring>
 #include "CANTask.hpp"
 #include "stm32g4xx_hal.h"
+#include "GPIO.hpp"
 
 // External Tasks (to send debug commands to)
 
@@ -107,15 +108,20 @@ void DebugTask::HandleDebugMessage(const char *msg)
     SOAR_PRINT("Debug Task Runtime  \t: %d ms\n\n",
                TICKS_TO_MS(xTaskGetTickCount()));
   }
-  else if (strcmp(msg, "send1") == 0) {
-	  SOAR_PRINT("sending1");
-	  RPB_AIR_BRAKES_COMMAND cmd = {true};
-	  CANTask::Inst().CANSendToMotherboardDirect(_RPB_AIR_BRAKES_COMMAND_LOGINDEX, (uint8_t*)&cmd);
+  else if (strcmp(msg, "hit_umb") == 0)
+  {
+    GPIO::UMBILICAL::PowerOn();
+    SOAR_PRINT("Debug Task - UMB Power On Command Received\n");
   }
-  else if (strcmp(msg, "send0") == 0) {
-	  SOAR_PRINT("sending0");
-	  RPB_AIR_BRAKES_COMMAND cmd = {false};
-	  CANTask::Inst().CANSendToMotherboardDirect(_RPB_AIR_BRAKES_COMMAND_LOGINDEX, (uint8_t*)&cmd);
+  else if (strcmp(msg, "hit_bat1") == 0)
+  {
+    GPIO::BATTERY1::PowerOn();
+    SOAR_PRINT("Debug Task - BAT1 Power On Command Received\n");
+  }
+  else if (strcmp(msg, "hit_bat2") == 0)
+  {
+    GPIO::BATTERY2::PowerOn();
+    SOAR_PRINT("Debug Task - BAT2 Power On Command Received\n");
   }
   else
   {
